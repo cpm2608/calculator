@@ -1,4 +1,40 @@
-# Uno Calculator
+# Uno Calculator (Fork Linux — DEB/RPM y corrección de `.` y `,`)
+
+> **Motivo de este fork**
+>
+> Este repositorio es un fork de [`unoplatform/calculator`](https://github.com/unoplatform/calculator) creado **exclusivamente para Linux** con dos objetivos concretos:
+>
+> 1. **Solucionar el error de entrada decimal con punto (`.`) y coma (`,`)** reportado en [`unoplatform/calculator#645`](https://github.com/unoplatform/calculator/issues/645):
+>    - `Uno.UI.Runtime.Skia.Gtk` 5.6 no mapea `Gdk.Key.period`, `Gdk.Key.comma` ni `Gdk.Key.decimalpoint` (emite `VirtualKey.None`), y reenvía `Gdk.Key.KP_Separator` como `VirtualKey.Separator`, el cual la aplicación ignoraba.
+>    - Ahora se aceptan `.` y `,` desde el teclado principal y del teclado numérico (incluyendo `KP_Decimal`, `KP_Separator`, `OemPeriod` y `OemComma`) tanto en la Calculadora (Estándar/Científica) como en el Conversor de Unidades.
+> 2. **Empaquetar y distribuir únicamente en formato `.deb` y `.rpm`** para Linux (`packaging/build-packages.sh` y flujo de GitHub Actions `.github/workflows/build-linux-packages.yml`), incluyendo corrección de compilación de `CalcManager` con GCC 13+/14 (`-include cstdint`).
+
+## Instalación (Linux)
+
+### Debian / Ubuntu / derivados (`.deb`)
+```bash
+sudo dpkg -i uno-calculator_*.deb
+sudo apt-get install -f   # solo si faltan dependencias
+```
+
+### Fedora / RHEL / openSUSE / derivados (`.rpm`)
+```bash
+sudo dnf install ./uno-calculator-*.rpm
+```
+
+## Compilar paquetes `.deb` y `.rpm` localmente
+
+Requisitos: `.NET 9 SDK`, `g++`, `dpkg-deb`, `rpmbuild`.
+
+```bash
+./packaging/build-packages.sh
+```
+
+Los paquetes se generan en `dist/`.
+
+---
+
+# Uno Calculator (Upstream README)
 
 The Uno Calculator is a port of the [Windows Calculator](https://github.com/microsoft/calculator) to C# and to the [Uno Platform](https://platform.uno) for iOS, macOS, Android, WebAssembly and Linux.
 

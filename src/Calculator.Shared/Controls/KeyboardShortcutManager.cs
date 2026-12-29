@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using Windows.System;
 using Windows.UI.Xaml;
 using CalculatorApp.ViewModel;
 
@@ -93,9 +94,17 @@ namespace CalculatorApp
             public static readonly DependencyProperty VirtualKeyControlInverseChordProperty =
                 DependencyProperty.RegisterAttached("VirtualKeyControlInverseChord", typeof(MyVirtualKey), typeof(KeyboardShortcutManager), new PropertyMetadata(MyVirtualKey.None));
 
+			private static ApplicationViewModel s_target;
+
+			public static bool TriggerKey(VirtualKey key)
+			{
+				return s_target != null && s_target.OnKeyPress(key);
+			}
+
 			// TODO UNO
 			public static void Initialize(ApplicationViewModel target)
 			{
+				s_target = target;
 				var coreWindow = Window.Current.Content;
 				try
 				{

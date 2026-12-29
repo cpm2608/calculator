@@ -1202,6 +1202,9 @@ namespace CalculatorApp.ViewModel
 			{ VirtualKey.E, Command.CommandE },
 			{ VirtualKey.F, Command.CommandF },
 			{ VirtualKey.Decimal, Command.CommandPNT },
+			{ VirtualKey.Separator, Command.CommandPNT },
+			{ (VirtualKey)188, Command.CommandPNT }, // OemComma (',')
+			{ (VirtualKey)190, Command.CommandPNT }, // OemPeriod ('.')
 			{ VirtualKey.Add, Command.CommandADD },
 			{ VirtualKey.Subtract, Command.CommandSUB },
 			{ VirtualKey.Multiply, Command.CommandMUL },

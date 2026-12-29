@@ -1,0 +1,40 @@
+name: Build Linux DEB and RPM
+
+on:
+  push:
+    branches: [ uno ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ uno ]
+  workflow_dispatch:
+
+jobs:
+  build-packages:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools (g++, dpkg-deb, rpm)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ dpkg rpm
+
+      - name: Setup .NET 9 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Build DEB and RPM packages
+        run: |
+          chmod +x packaging/build-packages.sh src/CalcManager/build_linux.sh
+          ./packaging/build-packages.sh
+
+      - name: Upload DEB and RPM artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: uno-calculator-linux-packages
+          path: |
+            dist/*.deb
+            dist/*.rpm

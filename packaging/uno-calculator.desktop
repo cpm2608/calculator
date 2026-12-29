@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Uno Calculator
+Name[es]=Calculadora Uno
+Comment=Standard, scientific, programmer calculator and unit converter (Linux fork with decimal . and , fix)
+Comment[es]=Calculadora estándar, científica, de programador y conversor de unidades (fork Linux con soporte de punto y coma)
+Exec=uno-calculator
+Icon=uno-calculator
+Terminal=false
+Categories=Utility;Calculator;
+Keywords=calculator;math;converter;decimal;calculadora;
+StartupWMClass=Calculator.Skia.Gtk

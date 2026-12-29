@@ -1,24 +1,43 @@
 #!/bin/bash
+set -euo pipefail
 
 buildManager() {
-	CALCMANAGER_PATH=bin/runtimes/linux-$2/native
-	mkdir -p $CALCMANAGER_PATH
+	local compiler="$1"
+	local arch="$2"
 
-	echo "Building CalcManager for $2 - $CALCMANAGER_PATH"
+	if ! command -v "$compiler" >/dev/null 2>&1; then
+		echo "Skipping CalcManager for $arch ($compiler not found)"
+		return 0
+	fi
 
-	$1 \
+	CALCMANAGER_PATH="bin/runtimes/linux-$arch/native"
+	mkdir -p "$CALCMANAGER_PATH"
+
+	echo "Building CalcManager for $arch - $CALCMANAGER_PATH"
+
+	"$compiler" \
 		-std=c++1z \
 		-D__LINUX__=1 \
+		-include cstdint \
 		-fPIC \
 		-shared \
 		-static-libstdc++ \
-		-Bstatic\
+		-Bstatic \
 		-lgcc \
 		-lstdc++ \
-		-o $CALCMANAGER_PATH/libCalcManager.so \
+		-o "$CALCMANAGER_PATH/libCalcManager.so" \
 		CEngine/*.cpp Ratpack/*.cpp *.cpp -I.
 }
 
-buildManager "g++" "x64"
-buildManager "arm-linux-gnueabihf-g++" "arm"
-buildManager "aarch64-linux-gnu-g++" "arm64"
+if [ "$#" -ge 1 ]; then
+	case "$1" in
+		x64|amd64|x86_64) buildManager "g++" "x64" ;;
+		arm64|aarch64) buildManager "aarch64-linux-gnu-g++" "arm64" ;;
+		arm|armhf) buildManager "arm-linux-gnueabihf-g++" "arm" ;;
+		*) echo "Unknown target arch: $1" >&2; exit 1 ;;
+	esac
+else
+	buildManager "g++" "x64"
+	buildManager "arm-linux-gnueabihf-g++" "arm"
+	buildManager "aarch64-linux-gnu-g++" "arm64"
+fi

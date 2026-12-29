@@ -1833,6 +1833,9 @@ namespace CalculatorApp.ViewModel
 			{VirtualKey.Number8, UCM.Command.Eight},
 			{VirtualKey.Number9, UCM.Command.Nine},
 			{VirtualKey.Decimal, UCM.Command.Decimal},
+			{VirtualKey.Separator, UCM.Command.Decimal},
+			{(VirtualKey)188, UCM.Command.Decimal}, // OemComma (',')
+			{(VirtualKey)190, UCM.Command.Decimal}, // OemPeriod ('.')
 			{VirtualKey.Subtract, UCM.Command.Negate},
 			{VirtualKey.Back, UCM.Command.Backspace},
 			{VirtualKey.Escape, UCM.Command.Clear},

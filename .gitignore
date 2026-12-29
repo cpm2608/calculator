@@ -301,3 +301,6 @@ src/GraphControl/GraphingImplOverrides.props
 
 # MFractors (Xamarin productivity tool) working folder
 .mfractor/
+
+# Linux DEB/RPM packaging output
+dist/
