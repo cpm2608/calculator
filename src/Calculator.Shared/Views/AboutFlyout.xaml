@@ -41,14 +41,46 @@
 					<Run x:Name="AboutMSControlCopyrightRun" />
 			</TextBlock>
 			<TextBlock
-				Margin="12,0,12,18"
+				Margin="12,0,12,12"
                 TextWrapping="WrapWholeWords"
 				FontSize="12">
                 <Run Text="The"/>
                 <Run FontWeight="Bold" Text="Uno Calculator"/>
                 <Run Text="is developed with Uno Platform (Apache 2.0)." />
-                <LineBreak /><Run Text="With Uno you can create single-codebase apps for Web, Desktop and Mobile using only C# and XAML." />
+                <LineBreak /><Run Text="Fork Linux (DEB/RPM) con soporte para punto (.) y coma (,)." />
 			</TextBlock>
+
+			<Border BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}"
+					BorderThickness="0,1,0,0"
+					Margin="12,4,12,8"
+					Padding="0,10,0,0">
+				<StackPanel Orientation="Vertical">
+					<TextBlock Text="Actualizaciones (GitHub)"
+							   FontWeight="SemiBold"
+							   FontSize="12"
+							   Margin="0,0,0,4" />
+					<TextBlock x:Name="UpdateStatusText"
+							   Text="Comprueba si hay una nueva versión en cpm2608/calculator."
+							   TextWrapping="Wrap"
+							   FontSize="12"
+							   Foreground="{ThemeResource SystemControlPageTextBaseHighBrush}" />
+					<ProgressBar x:Name="UpdateProgressBar"
+								 Minimum="0"
+								 Maximum="100"
+								 Margin="0,6,0,0"
+								 Visibility="Collapsed" />
+					<Button x:Name="UpdateActionButton"
+							Content="Buscar actualizaciones"
+							Margin="0,8,0,4"
+							HorizontalAlignment="Stretch"
+							Click="OnUpdateActionButtonClick" />
+					<HyperlinkButton Content="Ver releases en GitHub"
+									 FontSize="12"
+									 Foreground="{ThemeResource SystemControlPageTextBaseHighBrush}"
+									 NavigateUri="https://github.com/cpm2608/calculator/releases" />
+				</StackPanel>
+			</Border>
+
 			<HyperlinkButton
 				Margin="12,0,12,18"
 				Content="Try Uno Platform"

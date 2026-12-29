@@ -1,4 +1,4 @@
-name: Build Linux DEB and RPM
+name: Build and Release Linux DEB and RPM
 
 on:
   push:
@@ -7,6 +7,19 @@ on:
   pull_request:
     branches: [ uno ]
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión del release (opcional, por defecto usa el archivo VERSION)'
+        required: false
+        type: string
+      release:
+        description: 'Publicar GitHub Release con los paquetes DEB y RPM'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
 
 jobs:
   build-packages:
@@ -15,6 +28,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Determine version
+        id: meta
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            RAW_VER="${{ github.event.inputs.version }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            RAW_VER="${GITHUB_REF#refs/tags/v}"
+          else
+            RAW_VER="$(tr -d '[:space:]' < VERSION)"
+          fi
+          CLEAN_VER="${RAW_VER#v}"
+          echo "version=${CLEAN_VER}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${CLEAN_VER}" >> "$GITHUB_OUTPUT"
+          echo "Versión resuelta: ${CLEAN_VER} (tag v${CLEAN_VER})"
 
       - name: Install build tools (g++, dpkg-deb, rpm)
         run: |
@@ -26,15 +54,38 @@ jobs:
         with:
           dotnet-version: '9.0.x'
 
-      - name: Build DEB and RPM packages
+      - name: Build DEB and RPM packages on GitHub Actions
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
         run: |
           chmod +x packaging/build-packages.sh src/CalcManager/build_linux.sh
           ./packaging/build-packages.sh
 
-      - name: Upload DEB and RPM artifacts
+      - name: Upload DEB and RPM workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: uno-calculator-linux-packages
+          name: uno-calculator-linux-packages-${{ steps.meta.outputs.version }}
           path: |
+            dist/*.deb
+            dist/*.rpm
+
+      - name: Publish GitHub Release (DEB and RPM only)
+        if: >-
+          github.event_name != 'pull_request' &&
+          (github.event_name != 'workflow_dispatch' || github.event.inputs.release == 'true')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: Uno Calculator Linux ${{ steps.meta.outputs.tag }}
+          make_latest: true
+          generate_release_notes: false
+          body: |
+            Release automático para Linux generado exclusivamente en **GitHub Actions**.
+
+            ### Cambios incluidos
+            - Corrección de entrada decimal con punto (`.`) y coma (`,`) desde teclado principal y numérico (`unoplatform/calculator#645`).
+            - Empaquetado exclusivo en `.deb` y `.rpm`.
+            - Actualizador integrado desde GitHub Releases (`cpm2608/calculator`) con botón **Reiniciar app** tras instalar la actualización.
+          files: |
             dist/*.deb
             dist/*.rpm

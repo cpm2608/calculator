@@ -49,6 +49,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Common\DelegateCommand.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Common\DisplayExpressionToken.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Common\EngineResourceProvider.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Common\GitHubUpdater.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Common\LocalizationService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Common\LocalizationSettings.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Common\LocalizationStringUtil.cs" />

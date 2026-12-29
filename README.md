@@ -7,9 +7,12 @@
 > 1. **Solucionar el error de entrada decimal con punto (`.`) y coma (`,`)** reportado en [`unoplatform/calculator#645`](https://github.com/unoplatform/calculator/issues/645):
 >    - `Uno.UI.Runtime.Skia.Gtk` 5.6 no mapea `Gdk.Key.period`, `Gdk.Key.comma` ni `Gdk.Key.decimalpoint` (emite `VirtualKey.None`), y reenvía `Gdk.Key.KP_Separator` como `VirtualKey.Separator`, el cual la aplicación ignoraba.
 >    - Ahora se aceptan `.` y `,` desde el teclado principal y del teclado numérico (incluyendo `KP_Decimal`, `KP_Separator`, `OemPeriod` y `OemComma`) tanto en la Calculadora (Estándar/Científica) como en el Conversor de Unidades.
-> 2. **Empaquetar y distribuir únicamente en formato `.deb` y `.rpm`** para Linux (`packaging/build-packages.sh` y flujo de GitHub Actions `.github/workflows/build-linux-packages.yml`), incluyendo corrección de compilación de `CalcManager` con GCC 13+/14 (`-include cstdint`).
+> 2. **Empaquetar y distribuir únicamente en formato `.deb` y `.rpm`** para Linux **exclusivamente mediante GitHub Actions** ([`.github/workflows/build-linux-packages.yml`](.github/workflows/build-linux-packages.yml)), publicando ambos instaladores en [GitHub Releases](https://github.com/cpm2608/calculator/releases), incluyendo corrección de compilación de `CalcManager` con GCC 13+/14 (`-include cstdint`).
+> 3. **Actualizaciones integradas desde este repositorio**: la app incluye la opción **Actualizaciones** en el menú lateral (y en **Acerca de**), que consulta el último release de `cpm2608/calculator`, descarga e instala el `.deb` o `.rpm` correspondiente (usando `pkexec`) y muestra el botón **Reiniciar app** al finalizar.
 
 ## Instalación (Linux)
+
+Descarga el paquete más reciente desde [GitHub Releases](https://github.com/cpm2608/calculator/releases/latest):
 
 ### Debian / Ubuntu / derivados (`.deb`)
 ```bash
@@ -22,15 +25,16 @@ sudo apt-get install -f   # solo si faltan dependencias
 sudo dnf install ./uno-calculator-*.rpm
 ```
 
-## Compilar paquetes `.deb` y `.rpm` localmente
+## Actualización desde la aplicación
 
-Requisitos: `.NET 9 SDK`, `g++`, `dpkg-deb`, `rpmbuild`.
+1. Abre el menú lateral y selecciona **Actualizaciones** (o **Acerca de**).
+2. Pulsa **Buscar actualizaciones**.
+3. Si hay una versión nueva en `cpm2608/calculator/releases`, pulsa **Descargar e instalar** (se solicitará contraseña con `pkexec`).
+4. Una vez instalada, pulsa **Reiniciar app** para abrir la nueva versión.
 
-```bash
-./packaging/build-packages.sh
-```
+## Compilación y empaquetado (solo en GitHub Actions)
 
-Los paquetes se generan en `dist/`.
+Todos los binarios y paquetes `.deb`/`.rpm` se compilan y publican automáticamente en **GitHub Actions** al hacer push a `uno`, crear un tag `v*` o ejecutar manualmente el workflow **Build and Release Linux DEB and RPM**. Para publicar una nueva versión, actualiza el archivo [`VERSION`](VERSION).
 
 ---
 

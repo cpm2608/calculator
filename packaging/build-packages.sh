@@ -2,7 +2,11 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="${VERSION:-1.2.10}"
+DEFAULT_VERSION="1.2.10"
+if [ -f "$ROOT_DIR/VERSION" ]; then
+	DEFAULT_VERSION="$(tr -d '[:space:]' < "$ROOT_DIR/VERSION")"
+fi
+VERSION="${VERSION:-$DEFAULT_VERSION}"
 RELEASE="${RELEASE:-1}"
 PKG_NAME="uno-calculator"
 SKIP_BUILD="${SKIP_BUILD:-0}"

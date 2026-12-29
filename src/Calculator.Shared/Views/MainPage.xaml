@@ -165,6 +165,14 @@
 
 						<NavigationViewList.Items>
 
+							<NavigationViewItem x:Name="UpdatesButton"
+												Content="Actualizaciones"
+												Style="{StaticResource NavViewItemStyle}">
+								<NavigationViewItem.Icon>
+									<SymbolIcon Symbol="Sync" />
+								</NavigationViewItem.Icon>
+							</NavigationViewItem>
+
 							<NavigationViewItem x:Name="AboutButton"
 												x:Uid="AboutButton"
 												Style="{StaticResource NavViewItemStyle}">

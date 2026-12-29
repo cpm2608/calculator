@@ -425,7 +425,11 @@ namespace CalculatorApp
 
         void OnAboutButtonClick(object sender, ItemClickEventArgs e)
         {
-            ShowAboutPage();
+            var isUpdates = UpdatesButton != null &&
+                (ReferenceEquals(e.ClickedItem, UpdatesButton) ||
+                 (e.ClickedItem is string text && text == (UpdatesButton.Content as string)));
+
+            ShowAboutPage(checkForUpdates: isUpdates);
         }
 
         void OnAboutFlyoutOpened(object sender, object e)
@@ -509,7 +513,7 @@ namespace CalculatorApp
             return item;
         }
 
-        void ShowAboutPage()
+        void ShowAboutPage(bool checkForUpdates = false)
         {
             if (AboutPage == null)
             {
@@ -517,6 +521,11 @@ namespace CalculatorApp
             }
 
             FlyoutBase.ShowAttachedFlyout(AboutButton);
+
+            if (checkForUpdates && AboutPage != null)
+            {
+                _ = AboutPage.CheckForUpdatesAsync();
+            }
         }
 
         void UnregisterEventHandlers()
