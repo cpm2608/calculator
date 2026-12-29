@@ -9,4 +9,4 @@ Icon=uno-calculator
 Terminal=false
 Categories=Utility;Calculator;
 Keywords=calculator;math;converter;decimal;calculadora;
-StartupWMClass=Calculator.Skia.Gtk
+StartupWMClass=uno-calculator

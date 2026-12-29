@@ -11,7 +11,17 @@ namespace Calculator.Skia.Gtk
 {
 	class Program
 	{
+		private const string DesktopAppId = "uno-calculator";
 		private static bool _decimalSnooperInstalled;
+
+		[DllImport("libglib-2.0.so.0", EntryPoint = "g_set_prgname", CallingConvention = CallingConvention.Cdecl)]
+		private static extern void g_set_prgname([MarshalAs(UnmanagedType.LPUTF8Str)] string prgname);
+
+		[DllImport("libglib-2.0.so.0", EntryPoint = "g_set_application_name", CallingConvention = CallingConvention.Cdecl)]
+		private static extern void g_set_application_name([MarshalAs(UnmanagedType.LPUTF8Str)] string applicationName);
+
+		[DllImport("libgdk-3.so.0", EntryPoint = "gdk_set_program_class", CallingConvention = CallingConvention.Cdecl)]
+		private static extern void gdk_set_program_class([MarshalAs(UnmanagedType.LPUTF8Str)] string programClass);
 
 		[STAThread]
 		public static void Main(string[] args)
@@ -20,6 +30,10 @@ namespace Calculator.Skia.Gtk
 			{
 				NativeLibrary.SetDllImportResolver(typeof(CalculationManager.NativeDispatch).Assembly, ImportResolver);
 			}
+			else
+			{
+				ApplyLinuxAppIdentity();
+			}
 
 			ExceptionManager.UnhandledException += delegate (UnhandledExceptionArgs expArgs)
 			{
@@ -27,13 +41,96 @@ namespace Calculator.Skia.Gtk
 				expArgs.ExitApplication = true;
 			};
 
-			var host = new GtkHost(() =>
+			GtkHost host = null;
+			host = new GtkHost(() =>
 			{
+				if (Environment.OSVersion.Platform != PlatformID.Win32NT)
+				{
+					ApplyLinuxAppIdentity();
+					ApplyLinuxDefaultIcon(host);
+				}
+
 				InstallDecimalKeySnooper();
 				return new App();
 			});
 
 			host.Run();
+		}
+
+		// On Wayland (KDE Plasma / GNOME), KWin matches the titlebar/taskbar icon
+		// strictly by xdg_toplevel.app_id (GLib prgname) against <app_id>.desktop.
+		private static void ApplyLinuxAppIdentity()
+		{
+			try
+			{
+				g_set_prgname(DesktopAppId);
+				g_set_application_name("Uno Calculator");
+				gdk_set_program_class(DesktopAppId);
+			}
+			catch
+			{
+			}
+		}
+
+		private static string FindIconPath()
+		{
+			var candidates = new[]
+			{
+				"/usr/share/icons/hicolor/256x256/apps/uno-calculator.png",
+				"/usr/share/icons/hicolor/48x48/apps/uno-calculator.png",
+				System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "StoreLogo.png"),
+			};
+
+			foreach (var path in candidates)
+			{
+				if (System.IO.File.Exists(path))
+				{
+					return path;
+				}
+			}
+
+			return null;
+		}
+
+		private static void ApplyLinuxDefaultIcon(GtkHost host)
+		{
+			try
+			{
+				global::Gtk.Window.DefaultIconName = DesktopAppId;
+
+				var iconPath = FindIconPath();
+				if (iconPath != null)
+				{
+					global::Gtk.Window.SetDefaultIconFromFile(iconPath);
+				}
+
+				var retries = 0;
+				global::GLib.Idle.Add(() =>
+				{
+					var win = host?.Window;
+					if (win == null)
+					{
+						return ++retries < 50;
+					}
+
+					try
+					{
+						win.IconName = DesktopAppId;
+						if (iconPath != null)
+						{
+							win.SetIconFromFile(iconPath);
+						}
+					}
+					catch
+					{
+					}
+
+					return false;
+				});
+			}
+			catch
+			{
+			}
 		}
 
 		// Uno.UI.Runtime.Skia.Gtk 5.6 does not map Gdk.Key.period / Gdk.Key.comma
