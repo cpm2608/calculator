@@ -120,7 +120,8 @@ Architecture: $DEB_ARCH
 Installed-Size: $INSTALLED_SIZE
 Maintainer: cpm2608 <cpm2608@users.noreply.github.com>
 Homepage: https://github.com/cpm2608/calculator
-Depends: libgtk-3-0t64 | libgtk-3-0, libglib2.0-0t64 | libglib2.0-0, libfontconfig1, libfreetype6, libicu76 | libicu74 | libicu72 | libicu70, libssl3t64 | libssl3, zlib1g
+Depends: libgtk-3-0, libglib2.0-0, libfontconfig1, libfreetype6, libicu78 | libicu77 | libicu76 | libicu75 | libicu74 | libicu72 | libicu70 | libicu67, libssl3, zlib1g, libc6, libgcc-s1, libstdc++6
+Recommends: pkexec | policykit-1
 Description: Uno Calculator for Linux with period (.) and comma (,) fix
  Linux fork of unoplatform/calculator packaged exclusively as DEB and RPM.
  Fixes decimal separator input for both period (.) and comma (,) keys across
