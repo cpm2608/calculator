@@ -59,6 +59,11 @@ namespace CalculatorApp
             KeyboardShortcutManager.Initialize(m_model);
 
             m_model.PropertyChanged += OnAppPropertyChanged;
+            AboutFlyout.RestartRequired += OnUpdateRestartRequired;
+            if (AboutFlyout.IsRestartRequired && RestartBanner != null)
+            {
+                RestartBanner.Visibility = Visibility.Visible;
+            }
 
             double sizeInInches = 0.0;
 
@@ -531,6 +536,7 @@ namespace CalculatorApp
         void UnregisterEventHandlers()
         {
             Windows.UI.Xaml.Window.Current.SizeChanged -= WindowSizeChanged;
+            AboutFlyout.RestartRequired -= OnUpdateRestartRequired;
 
             if (m_calculator != null)
             {
@@ -578,6 +584,36 @@ namespace CalculatorApp
         void OnNavItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs e)
         {
             NavView.IsPaneOpen = false;
+        }
+
+        void OnUpdateRestartRequired(string message)
+        {
+            if (RestartBanner == null)
+            {
+                return;
+            }
+
+            if (RestartBannerText != null)
+            {
+                RestartBannerText.Text = string.IsNullOrWhiteSpace(message)
+                    ? "Actualización instalada. Reinicia la app para aplicar los cambios."
+                    : message;
+            }
+
+            RestartBanner.Visibility = Visibility.Visible;
+        }
+
+        void OnRestartNowClick(object sender, RoutedEventArgs e)
+        {
+            GitHubUpdater.RestartApplication();
+        }
+
+        void OnDismissRestartBannerClick(object sender, RoutedEventArgs e)
+        {
+            if (RestartBanner != null)
+            {
+                RestartBanner.Visibility = Visibility.Collapsed;
+            }
         }
     }
 }

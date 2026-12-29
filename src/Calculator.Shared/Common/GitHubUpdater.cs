@@ -376,7 +376,7 @@ namespace CalculatorApp.Common
 					RedirectStandardError = false
 				};
 				psi.ArgumentList.Add("-c");
-				psi.ArgumentList.Add("sleep 0.5 && exec \"$1\"");
+				psi.ArgumentList.Add("sleep 0.5 && exec \"$1\" >/dev/null 2>&1 </dev/null");
 				psi.ArgumentList.Add("uno-calculator-restart");
 				psi.ArgumentList.Add(executable);
 				Process.Start(psi);

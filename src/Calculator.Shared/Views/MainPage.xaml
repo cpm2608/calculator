@@ -221,6 +221,51 @@
 				<Border x:Name="ConverterHolder">
 					<!-- PLACEHOLDER!!!! This is where the converter goes when it is delay loaded -->
 				</Border>
+
+				<!-- Persistent banner shown after an update finishes installing (even if pkexec dismissed the flyout) -->
+				<Border x:Name="RestartBanner"
+						Visibility="Collapsed"
+						VerticalAlignment="Bottom"
+						HorizontalAlignment="Stretch"
+						Margin="8"
+						Padding="12,8"
+						CornerRadius="6"
+						Background="#0078D7"
+						BorderThickness="0">
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="Auto" />
+							<ColumnDefinition Width="Auto" />
+						</Grid.ColumnDefinitions>
+						<TextBlock x:Name="RestartBannerText"
+								   Grid.Column="0"
+								   Margin="0,0,8,0"
+								   VerticalAlignment="Center"
+								   Text="Actualización instalada. Reinicia para aplicar."
+								   TextWrapping="Wrap"
+								   FontSize="12"
+								   FontWeight="SemiBold"
+								   Foreground="White" />
+						<Button x:Name="RestartNowButton"
+								Grid.Column="1"
+								Margin="0,0,6,0"
+								Content="Reiniciar app"
+								Padding="10,4"
+								FontSize="12"
+								FontWeight="SemiBold"
+								Background="White"
+								Foreground="#0078D7"
+								Click="OnRestartNowClick" />
+						<Button Grid.Column="2"
+								Content="✕"
+								Padding="6,4"
+								FontSize="11"
+								Background="Transparent"
+								Foreground="White"
+								Click="OnDismissRestartBannerClick" />
+					</Grid>
+				</Border>
 			</Grid>
 		</NavigationView>
 	</Grid>

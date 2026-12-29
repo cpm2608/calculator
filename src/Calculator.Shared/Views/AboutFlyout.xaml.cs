@@ -16,6 +16,9 @@ namespace CalculatorApp
 		private static bool s_isBusy;
 		private static string s_lastStatus = "Comprueba si hay una nueva versión en cpm2608/calculator.";
 
+		public static event Action<string> RestartRequired;
+		public static bool IsRestartRequired => s_restartRequired;
+
 		public AboutFlyout()
 		{
 			this.InitializeComponent();
@@ -192,6 +195,8 @@ namespace CalculatorApp
 				{
 					s_restartRequired = true;
 					s_pendingUpdate = null;
+					var installedVersion = installResult.Message;
+					await RunOnUiAsync(() => RestartRequired?.Invoke(installedVersion));
 				}
 			}
 			catch (Exception ex)
