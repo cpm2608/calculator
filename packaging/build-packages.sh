@@ -178,7 +178,8 @@ Summary:        Uno Calculator for Linux with period (.) and comma (,) decimal f
 License:        MIT
 URL:            https://github.com/cpm2608/calculator
 AutoReqProv:    no
-Requires:       gtk3, glib2, fontconfig, freetype, libicu, openssl-libs, zlib
+Requires:       gtk3, glib2, fontconfig, freetype, libicu, openssl-libs, (zlib or zlib-ng-compat), glibc, libgcc, libstdc++, libbrotli, libpng, expat
+Recommends:     polkit
 
 %description
 Linux fork of unoplatform/calculator packaged exclusively as DEB and RPM.
